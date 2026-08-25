@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I'm Sorry</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #050505;
+      background-image: radial-gradient(circle at center, #1a0507 0%, #050505 100%);
+      color: #e0e0e0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Coal Heart Container */
+    .heart-container {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      margin-bottom: 40px;
+    }
+
+    /* Crimson Coal Heart Visual */
+    .heart {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      left: 30px;
+      top: 30px;
+      background: linear-gradient(135deg, #400005 0%, #99000d 50%, #1a0003 100%);
+      transform: rotate(-45deg);
+      animation: pulse 1.6s infinite ease-in-out;
+      box-shadow: 
+        0 0 40px rgba(153, 0, 13, 0.6),
+        inset 0 0 15px rgba(0, 0, 0, 0.9),
+        inset 2px 2px 5px rgba(255, 64, 64, 0.4);
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: inherit;
+      border-radius: 50%;
+      box-shadow: inherit;
+    }
+
+    .heart::before {
+      top: -50px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 50px;
+      top: 0;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: rotate(-45deg) scale(0.95);
+        box-shadow: 0 0 25px rgba(153, 0, 13, 0.4), inset 0 0 15px rgba(0, 0, 0, 0.9);
+      }
+      50% {
+        transform: rotate(-45deg) scale(1.1);
+        box-shadow: 0 0 60px rgba(220, 20, 60, 0.8), inset 0 0 8px rgba(0, 0, 0, 0.7);
+      }
+      100% {
+        transform: rotate(-45deg) scale(0.95);
+        box-shadow: 0 0 25px rgba(153, 0, 13, 0.4), inset 0 0 15px rgba(0, 0, 0, 0.9);
+      }
+    }
+
+    /* Card Content */
+    .card {
+      max-width: 550px;
+      background: rgba(15, 15, 15, 0.85);
+      border: 1px solid rgba(153, 0, 13, 0.3);
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    h1 {
+      color: #ff2e43;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(255, 46, 67, 0.4);
+    }
+
+    .message {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #c0c0c0;
+      min-height: 120px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 18px;
+      background-color: #ff2e43;
+      margin-left: 4px;
+      animation: blink 0.8s infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="heart-container">
+    <div class="heart"></div>
+  </div>
+
+  <div class="card">
+    <h1>I'm Really Sorry</h1>
+    <div class="message">
+      <span id="text"></span><span class="cursor"></span>
+    </div>
+  </div>
+
+  <script>
+    const note = "I messed up over something completely stupid, and I hate that it caused friction between us. You mean way too much to me as my best friend to let a dumb argument get in the way. I'm genuinely sorry—let's fix this?";
+    
+    let index = 0;
+    const speed = 40;
+    const textElement = document.getElementById("text");
+
+    function typeWriter() {
+      if (index < note.length) {
+        textElement.innerHTML += note.charAt(index);
+        index++;
+        setTimeout(typeWriter, speed);
+      }
+    }
+
+    window.onload = typeWriter;
+  </script>
+
+</body>
+</html>
